@@ -22,8 +22,15 @@ class MainActivity : Activity() {
     private val white = Color.WHITE
     private var startY = 0f
 
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density + 0.5f).toInt()
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            window.setDecorFitsSystemWindows(true)
+        }
         window.statusBarColor = black
         window.navigationBarColor = black
         showHome()
@@ -72,7 +79,7 @@ class MainActivity : Activity() {
 
         page.addView(
             label("Ω  KRATOS OS", 27f, white, true),
-            LinearLayout.LayoutParams(-1, 48)
+            LinearLayout.LayoutParams(-1, dp(48))
         )
 
         page.addView(
@@ -83,19 +90,12 @@ class MainActivity : Activity() {
         val hero = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            background = GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                intArrayOf(
-                    Color.rgb(75, 13, 13),
-                    Color.rgb(25, 12, 12),
-                    black
-                )
-            ).apply { cornerRadius = 30f }
+            setBackgroundResource(R.drawable.spartan_wallpaper)
         }
 
-        hero.addView(label("Ω", 100f, red, true))
-        hero.addView(label("THE SPARTAN WARRIOR", 23f, white, true))
-        hero.addView(label("BUILT FOR WARRIORS", 13f, Color.LTGRAY))
+        
+        
+        
 
         hero.setOnTouchListener { _, event ->
             when (event.action) {
@@ -123,7 +123,7 @@ class MainActivity : Activity() {
             setHintTextColor(Color.LTGRAY)
             setTextColor(white)
             textSize = 16f
-            singleLine = true
+            setSingleLine(true)
             background = panel(Color.rgb(25, 25, 25), 35f)
             setPadding(18, 0, 18, 0)
             setOnFocusChangeListener { _, focused ->
@@ -131,7 +131,7 @@ class MainActivity : Activity() {
             }
         }
 
-        page.addView(search, LinearLayout.LayoutParams(-1, 48))
+        page.addView(search, LinearLayout.LayoutParams(-1, dp(48)))
 
         val dock = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -182,7 +182,7 @@ class MainActivity : Activity() {
         val icon = label(symbol, 27f, red, true)
         icon.background = panel(Color.rgb(25, 25, 25), 60f)
 
-        item.addView(icon, LinearLayout.LayoutParams(44, 44))
+        item.addView(icon, LinearLayout.LayoutParams(dp(46), dp(46)))
         item.addView(label(name, 12f, white))
 
         dock.addView(item, LinearLayout.LayoutParams(0, -1, 1f))
@@ -221,12 +221,12 @@ class MainActivity : Activity() {
             setHintTextColor(Color.GRAY)
             setTextColor(white)
             textSize = 16f
-            singleLine = true
+            setSingleLine(true)
             background = panel(Color.rgb(28, 28, 28), 30f)
             setPadding(16, 0, 16, 0)
         }
 
-        page.addView(search, LinearLayout.LayoutParams(-1, 48))
+        page.addView(search, LinearLayout.LayoutParams(-1, dp(48)))
 
         val scroll = ScrollView(this)
         val grid = GridLayout(this).apply {
@@ -273,7 +273,7 @@ class MainActivity : Activity() {
                     setPadding(9, 9, 9, 9)
                 }
 
-                item.addView(icon, LinearLayout.LayoutParams(54, 54))
+                item.addView(icon, LinearLayout.LayoutParams(dp(52), dp(52)))
 
                 item.addView(
                     label(
@@ -320,7 +320,7 @@ class MainActivity : Activity() {
             setOnClickListener { showHome() }
         }
 
-        page.addView(back, LinearLayout.LayoutParams(-1, 48))
+        page.addView(back, LinearLayout.LayoutParams(-1, dp(48)))
 
         setContentView(page)
     }
